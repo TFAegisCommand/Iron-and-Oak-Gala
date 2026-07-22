@@ -1,0 +1,143 @@
+/* Color Palette & Reset */
+:root {
+    --bg-black: #050505;
+    --sapphire: #0f52ba;
+    --silver: #c0c0c0;
+    --text-white: #e0e0e0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    font-family: 'Georgia', serif; /* Placeholder for a high-end serif */
+    overflow: hidden; /* Prevent scrolling during animations */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#app-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Phase 1: Invitation Card --- */
+#invitation-card {
+    text-align: center;
+    padding: 3rem;
+    border: 1px solid #333;
+    background: linear-gradient(145deg, #111, #0a0a0a);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+    z-index: 10;
+}
+
+#invitation-card h1.title {
+    font-size: 2.5rem;
+    color: var(--silver);
+    letter-spacing: 4px;
+    margin-bottom: 1rem;
+}
+
+#invitation-card .guest-number {
+    font-size: 1.2rem;
+    color: var(--sapphire);
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+}
+
+#invitation-card .scarcity {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #888;
+    margin-bottom: 2.5rem;
+}
+
+#claim-btn {
+    background-color: transparent;
+    color: var(--silver);
+    border: 1px solid var(--sapphire);
+    padding: 12px 30px;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+#claim-btn:hover {
+    background-color: var(--sapphire);
+    color: #fff;
+    box-shadow: 0 0 15px var(--sapphire);
+}
+
+/* --- Phase 2: Burn Effect --- */
+#burn-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, transparent 20%, var(--sapphire) 80%, #000 100%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 20;
+    transform: scale(0.5);
+    transition: opacity 1s ease-in, transform 2s ease-in-out;
+}
+
+.is-burning #burn-overlay {
+    opacity: 1;
+    transform: scale(2); /* Simulates the fire expanding outward */
+}
+
+.is-burning #invitation-card {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+/* --- Phase 3: Reveal --- */
+#coin-container {
+    position: absolute;
+    top: 10%;
+    width: 100%;
+    height: 300px;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 2s ease-in 1s; /* Delayed fade in */
+}
+
+.is-revealed #coin-container {
+    opacity: 1;
+}
+
+#confirmation-text {
+    position: absolute;
+    bottom: 10%;
+    text-align: center;
+    width: 80%;
+    opacity: 0;
+    z-index: 5;
+    transition: opacity 2s ease-in 2s; /* Delayed fade in after coin */
+}
+
+#confirmation-text h2 {
+    color: var(--silver);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+#confirmation-text p {
+    color: #aaa;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.is-revealed #confirmation-text {
+    opacity: 1;
+}
